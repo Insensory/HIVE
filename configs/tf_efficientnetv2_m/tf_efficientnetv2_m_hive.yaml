@@ -1,0 +1,43 @@
+server:
+  master_addr: "localhost"
+  master_port: "12355"
+  backend: "nccl"
+
+model:
+  name: "tf_efficientnetv2_m"
+  pretrained: True
+
+training:  
+  device: "0,1"
+  fp16: True
+  random_seed: 42
+  batch_size: 512
+  epochs: 30
+
+optimizer:
+  name: "adamw"
+  lr: 0.0005
+  weight_decay: 0.0001
+  beta1: 0.9
+  beta2: 0.999
+
+scheduler: 
+  name: "linear"
+  start_factor: 1.0
+  end_factor: 0.01
+
+dataset:
+  name: "hive"
+  root: "dataset/hive"
+  num_workers: 8
+  image_size: 224
+
+checkpoint:
+  save_dir: "./checkpoints/tf_efficientnetv2_m_hive"
+  filename: "tf_efficientnetv2_m_hive"
+  save_best: True
+  save_interval: 10
+
+logging:
+  log_dir: "./logs"
+  log_interval: 10
